@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seo-site-check"
+version = "0.1.0"
+description = "Zero-dependency SEO health checker for any website"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Jiahui Tan" }]
+keywords = ["seo", "audit", "website", "cli"]
+classifiers = [
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: WWW/HTTP",
+]
+
+[project.scripts]
+seo-site-check = "seo_site_check.cli:main"
+
+[tool.setuptools]
+packages = ["seo_site_check"]
