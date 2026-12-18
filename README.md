@@ -114,3 +114,19 @@ MIT — see [LICENSE](LICENSE).
 通过/警告/失败。只用 Python 标准库，不用装第三方包、不用 API 密钥。
 适合联盟站、内容站在每次上线前后做免费自检，也可以用 `--min-score`
 放进 CI 做质量门。用法见上方英文部分。
+
+## Full checker (v2.8.0)
+
+`seo_check.py` in the repo root is the full zero-dependency site-wide
+checker, beyond the single-page library above:
+
+```
+python3 seo_check.py --self-test          # offline regression suite
+python3 seo_check.py https://example.com/ --mode live
+python3 seo_check.py https://example.com/ --mode test   # staging: noindex is expected
+```
+
+It samples pages from `sitemap.xml` and internal links, checks indexing
+directives, dead links, structured data, hreflang, trust pages and
+content quality, and writes txt/json/html reports. Read-only: GET/HEAD
+only, and login/cart/checkout/admin URLs are skipped.
